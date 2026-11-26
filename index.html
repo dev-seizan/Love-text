@@ -4,39 +4,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 Reasons For Zeel ❤️</title>
+<title>For Zeel ❤️</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
 min-height:100vh;
-background:radial-gradient(circle at top,#29101f,#080608 65%);
+background:radial-gradient(circle at top,#351329,#080608 70%);
 color:white;
 font-family:Georgia,serif;
 overflow-x:hidden;
 }
 
 .hearts{
-position:fixed;inset:0;pointer-events:none;
-overflow:hidden;z-index:0;
+position:fixed;inset:0;
+pointer-events:none;overflow:hidden;z-index:0;
 }
 
 .heart{
-position:absolute;bottom:-30px;color:#ff5b9d;
-opacity:0;animation:float 9s linear infinite;
+position:absolute;bottom:-30px;
+color:#ff5b9d;opacity:0;
+animation:float 9s linear infinite;
 }
 
 @keyframes float{
-0%{transform:translateY(0) rotate(0);opacity:0}
+0%{transform:translateY(0);opacity:0}
 20%{opacity:.5}
 100%{transform:translateY(-110vh) rotate(40deg);opacity:0}
 }
 
 .container{
-position:relative;z-index:1;width:100%;
-max-width:650px;min-height:100vh;
-margin:auto;padding:35px 22px;
+position:relative;z-index:1;
+width:100%;max-width:650px;
+min-height:100vh;margin:auto;
+padding:35px 20px;
 display:flex;flex-direction:column;
 justify-content:center;align-items:center;
 text-align:center;
@@ -44,42 +46,65 @@ text-align:center;
 
 .tag{
 color:#ff8bb8;letter-spacing:4px;
-font-size:11px;margin-bottom:20px;
+font-size:11px;margin-bottom:22px;
 }
 
 h1{
-font-size:clamp(38px,9vw,65px);
-color:#ffb6d1;text-shadow:0 0 25px #ff4081;
-margin-bottom:15px;
+font-size:clamp(40px,10vw,65px);
+color:#ffb6d1;
+text-shadow:0 0 25px #ff4081;
+margin-bottom:18px;
 }
 
 .description{
-max-width:450px;color:#d9c3ce;
+max-width:450px;color:#e1cbd6;
 font-size:16px;line-height:1.9;
 margin-bottom:30px;
 }
 
 button{
 background:linear-gradient(135deg,#ff438b,#b91c61);
-color:white;border:none;padding:15px 35px;
-border-radius:40px;font-size:16px;
-font-family:Georgia,serif;cursor:pointer;
+color:white;border:none;
+padding:15px 35px;border-radius:40px;
+font-size:16px;font-family:Georgia,serif;
+cursor:pointer;
 box-shadow:0 0 25px #ff438b66;
 }
 
-#story{display:none;width:100%;animation:fadeIn 1.5s}
+#story{display:none;width:100%}
+
+.musicBox{
+width:100%;max-width:380px;
+margin:0 auto 28px;
+padding:15px;
+border:1px solid #ff8bb855;
+border-radius:18px;
+background:#ffffff0b;
+}
+
+.musicTitle{
+color:#ffb6d1;
+font-size:14px;margin-bottom:12px;
+}
+
+.musicBox iframe{
+width:100%;height:210px;
+border:0;border-radius:10px;
+}
 
 .counter{
 color:#ff8bb8;font-size:13px;
-letter-spacing:3px;margin-bottom:35px;
+letter-spacing:3px;margin-bottom:30px;
 }
 
 .line{
-min-height:180px;display:flex;
-align-items:center;justify-content:center;
+min-height:180px;
+display:flex;align-items:center;
+justify-content:center;
 font-size:clamp(23px,6vw,34px);
 line-height:1.6;color:#fff0f5;
-text-shadow:0 0 15px #ff438b55;padding:10px;
+padding:10px;
+text-shadow:0 0 15px #ff438b55;
 }
 
 .line.show{animation:lyric 1.2s ease}
@@ -90,8 +115,10 @@ to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
 
 .progress{
-width:85%;height:3px;background:#ffffff22;
-border-radius:10px;margin:25px 0;overflow:hidden;
+width:85%;height:3px;
+background:#ffffff22;
+border-radius:10px;margin:25px 0;
+overflow:hidden;
 }
 
 .bar{
@@ -100,14 +127,17 @@ background:#ff5b9d;transition:width .5s;
 }
 
 .controls{
-display:flex;gap:12px;flex-wrap:wrap;
-justify-content:center;margin-top:10px;
+display:flex;gap:10px;
+flex-wrap:wrap;justify-content:center;
 }
 
-.controls button{padding:12px 24px;font-size:14px}
+.controls button{
+padding:12px 22px;font-size:14px;
+}
 
 .secondary{
-background:#ffffff15;border:1px solid #ff8bb855;
+background:#ffffff15;
+border:1px solid #ff8bb855;
 box-shadow:none;
 }
 
@@ -119,37 +149,25 @@ text-shadow:0 0 25px #ff438b;
 
 .small{
 color:#d9c3ce;margin-top:20px;
-line-height:1.8;font-size:17px;
+font-size:16px;line-height:1.8;
+}
+
+footer{
+color:#9c7c8b;font-size:11px;
+margin-top:35px;
 }
 
 #musicStatus{
 font-size:12px;color:#ffb6d1;
-margin-top:18px;
+margin-top:12px;
 }
 
-#ytPlayer{
-position:fixed;
-width:1px;height:1px;
-left:-10px;bottom:0;
-opacity:.01;
-pointer-events:none;
-}
-
-@keyframes fadeIn{
-from{opacity:0}to{opacity:1}
-}
-
-footer{
-color:#9c7c8b;font-size:11px;margin-top:35px;
-}
 </style>
 </head>
 
 <body>
 
 <div class="hearts" id="hearts"></div>
-
-<div id="ytPlayer"></div>
 
 <div class="container">
 
@@ -167,19 +185,36 @@ how special someone is.<br><br>
 So, I made this little surprise for you.
 100 reasons, 100 feelings, and one special girl.
 <br><br>
+
 This is for you, Zeel. Because you deserve
 to know how much you mean to me. 💗
 </div>
 
 <button onclick="startStory()">Start Our Story ❤️</button>
 
-<div id="musicStatus">🎵 Your special song is waiting...</div>
+<div id="musicStatus">🎵 Jaan Hai Meri is waiting for you...</div>
 
 </div>
+
 
 <div id="story">
 
 <div class="tag">100 REASONS WHY I LOVE YOU</div>
+
+<div class="musicBox">
+
+<div class="musicTitle">🎵 Jaan Hai Meri — Armaan Malik</div>
+
+<iframe
+id="music"
+title="Jaan Hai Meri song"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<div id="musicStatus">Your special song ❤️</div>
+
+</div>
 
 <div class="counter" id="counter">01 / 100</div>
 
@@ -195,52 +230,13 @@ to know how much you mean to me. 💗
 <button class="secondary" id="pauseBtn" onclick="togglePause()">Pause</button>
 </div>
 
-<div id="musicStatus">🎵 Jaan Hai Meri</div>
-
 <footer>MADE WITH LOVE, JUST FOR ZEEL ❤️</footer>
 
 </div>
 </div>
 
+
 <script>
-
-// YOUTUBE MUSIC
-let player;
-let playerReady=false;
-let musicStarted=false;
-
-function onYouTubeIframeAPIReady(){
-player=new YT.Player('ytPlayer',{
-height:'1',
-width:'1',
-videoId:'nyKqttrmMS0',
-playerVars:{
-autoplay:0,
-controls:0,
-playsinline:1,
-loop:1,
-playlist:'nyKqttrmMS0'
-},
-events:{
-onReady:function(){
-playerReady=true;
-},
-onStateChange:function(event){
-if(event.data===YT.PlayerState.ENDED){
-player.playVideo();
-}
-}
-}
-});
-}
-
-// Load YouTube API
-let api=document.createElement('script');
-api.src="https://www.youtube.com/iframe_api";
-document.head.appendChild(api);
-
-
-// 100 REASONS
 
 const reasons = [
 "Your smile makes my world brighter.",
@@ -349,28 +345,27 @@ let current=0;
 let timer=null;
 let paused=false;
 
+
 function startStory(){
 
 document.getElementById("intro").style.display="none";
 document.getElementById("story").style.display="block";
 
-if(playerReady && !musicStarted){
-try{
-player.setVolume(65);
-player.playVideo();
-musicStarted=true;
-document.getElementById("musicStatus").innerText="🎵 Playing: Jaan Hai Meri ❤️";
-}catch(e){
-document.getElementById("musicStatus").innerText="🎵 Tap play again if music doesn't start.";
-}
-}else if(!playerReady){
-document.getElementById("musicStatus").innerText="🎵 Loading song... You can enjoy the story!";
-}
+// Load song only after the user taps Start
+const music=document.getElementById("music");
+
+music.src=
+"https://www.youtube.com/embed/nyKqttrmMS0?autoplay=1&playsinline=1&rel=0";
+
+document.getElementById("musicStatus").innerText=
+"🎵 Jaan Hai Meri — Use the player controls if needed.";
 
 current=0;
 showReason();
 startTimer();
+
 }
+
 
 function showReason(){
 
@@ -396,6 +391,7 @@ document.getElementById("bar").style.width="100%";
 
 clearInterval(timer);
 return;
+
 }
 
 line.innerText=reasons[current];
@@ -406,23 +402,31 @@ String(current+1).padStart(2,"0")+" / 100";
 
 document.getElementById("bar").style.width=
 ((current+1)/100*100)+"%";
+
 }
 
+
 function next(){
+
 if(current<reasons.length){
 current++;
 showReason();
 startTimer();
 }
+
 }
 
+
 function previous(){
+
 if(current>0){
 current--;
 showReason();
 startTimer();
 }
+
 }
+
 
 function startTimer(){
 
@@ -434,13 +438,22 @@ document.getElementById("pauseBtn").innerText="Pause";
 if(current>=reasons.length)return;
 
 timer=setInterval(()=>{
+
 if(!paused){
+
 current++;
 showReason();
-if(current>=reasons.length)clearInterval(timer);
+
+if(current>=reasons.length){
+clearInterval(timer);
 }
+
+}
+
 },4500);
+
 }
+
 
 function togglePause(){
 
@@ -448,7 +461,9 @@ paused=!paused;
 
 document.getElementById("pauseBtn").innerText=
 paused?"Play":"Pause";
+
 }
+
 
 // Floating hearts
 
