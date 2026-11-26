@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Reasons For Zeel ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #29101f, #080608 65%);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ff5b9d;
+  opacity: 0;
+  animation: float 9s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: .5; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.tag {
+  color: #ff8bb8;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  color: #ffb6d1;
+  text-shadow: 0 0 25px #ff4081;
+  margin-bottom: 15px;
+}
+
+.description {
+  max-width: 450px;
+  color: #d9c3ce;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+button {
+  background: linear-gradient(135deg, #ff438b, #b91c61);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff438b66;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#story {
+  display: none;
+  width: 100%;
+  animation: fadeIn 1.5s;
+}
+
+.counter {
+  color: #ff8bb8;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+.line {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(23px, 6vw, 34px);
+  line-height: 1.6;
+  color: #fff0f5;
+  text-shadow: 0 0 15px #ff438b55;
+  padding: 10px;
+}
+
+.line.show {
+  animation: lyric 1.2s ease;
+}
+
+@keyframes lyric {
+  from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.progress {
+  width: 85%;
+  height: 3px;
+  background: #ffffff22;
+  border-radius: 10px;
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+.bar {
+  width: 0%;
+  height: 100%;
+  background: #ff5b9d;
+  transition: width .5s;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.controls button {
+  padding: 12px 24px;
+  font-size: 14px;
+}
+
+.secondary {
+  background: #ffffff15;
+  border: 1px solid #ff8bb855;
+  box-shadow: none;
+}
+
+.final {
+  font-size: clamp(30px, 8vw, 48px);
+  color: #ff9fc5;
+  line-height: 1.5;
+  text-shadow: 0 0 25px #ff438b;
+}
+
+.small {
+  color: #d9c3ce;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+footer {
+  color: #9c7c8b;
+  font-size: 11px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+  <div id="intro">
+    <div class="tag">A LITTLE SOMETHING FOR YOU</div>
+
+    <h1>Hey Zeel ❤️</h1>
+
+    <div class="description">
+      There are a million things I could say about you,
+      but sometimes words are not enough to explain
+      how special someone is.<br><br>
+
+      So, I made this little surprise for you.
+      100 reasons, 100 feelings, and one special girl.
+      <br><br>
+      This is for you, Zeel. Because you deserve
+      to know how much you mean to me. 💗
+    </div>
+
+    <button onclick="startStory()">Start Our Story ❤️</button>
+  </div>
+
+  <div id="story">
+
+    <div class="tag">100 REASONS WHY I LOVE YOU</div>
+
+    <div class="counter" id="counter">01 / 100</div>
+
+    <div class="line" id="line"></div>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="controls">
+      <button class="secondary" onclick="previous()">← Back</button>
+      <button onclick="next()">Next ❤️</button>
+      <button class="secondary" id="pauseBtn" onclick="togglePause()">Pause</button>
+    </div>
+
+    <footer>MADE WITH LOVE, JUST FOR ZEEL ❤️</footer>
+
+  </div>
+</div>
+
+<script>
+
+const reasons = [
+"Your smile makes my world brighter.",
+"The way your eyes speak when words fail.",
+"Your voice feels like home.",
+"You understand my silence.",
+"You make even the ordinary feel special.",
+"The warmth of your hug is my safe place.",
+"Your laughter is my favorite melody.",
+"You never judge me, even at my worst.",
+"You complete my incomplete thoughts.",
+"You love me in ways I never knew I needed.",
+"Your presence turns my bad days good.",
+"The way you hold my hand makes me feel secure.",
+"You remember the little things about me.",
+"You know my fears yet never make me feel weak.",
+"Your love feels effortless, yet so deep.",
+"The way you listen, even when I ramble.",
+"Your heart is as beautiful as your face.",
+"You bring out the best in me.",
+"Your patience with me, even when I'm difficult.",
+"The way you wipe away my tears.",
+"You never let me feel alone.",
+"Your love makes me believe in forever.",
+"You make me feel important without trying.",
+"Your kindness makes the world better.",
+"The way you say my name sounds different.",
+"You are my peace in this chaotic world.",
+"The way you trust me without conditions.",
+"You see beauty in my flaws.",
+"You remind me to love myself too.",
+"The way you laugh at my stupid jokes.",
+"You bring meaning to my existence.",
+"You make love feel like poetry.",
+"The way you support my dreams.",
+"Your heartbeat is my favorite sound.",
+"You make me believe in magic.",
+"The way you look at me with love.",
+"You love me even when I'm unlovable.",
+"The way you remember our special moments.",
+"You feel like my missing piece.",
+"Your touch calms my storms.",
+"You never give up on me.",
+"You make the nights feel less lonely.",
+"You inspire me to be a better person.",
+"Your love is my greatest strength.",
+"You don't need words to make me feel loved.",
+"You make my dreams sweeter.",
+"Every song reminds me of you.",
+"Your love is my safe haven.",
+"You make even silence feel comforting.",
+"You never let me fight my battles alone.",
+"Your presence is the best gift.",
+"You never let me feel invisible.",
+"You bring color to my dull days.",
+"Your love is my greatest adventure.",
+"You know my unspoken words.",
+"You love me, not just my happiness.",
+"You never make me feel less.",
+"Your love makes life worth it.",
+"You make distance feel smaller.",
+"Your love is louder than any fear.",
+"You are my constant in an uncertain world.",
+"You believe in me when I don't.",
+"Your love makes my heart race.",
+"You make pain feel temporary.",
+"You hold my heart gently.",
+"You see my scars and love me more.",
+"Your love is a forever kind of thing.",
+"You love me on my worst days.",
+"The way you fit perfectly in my arms.",
+"You never make love feel heavy.",
+"You turn ordinary moments into magic.",
+"You make even the stars jealous.",
+"You bring warmth to my cold heart.",
+"Your love feels like a soft whisper.",
+"You are my reason to believe in love.",
+"The way your love never fades.",
+"You are my always and forever.",
+"Your love is my favorite feeling.",
+"The way your presence feels like home.",
+"You make even my demons quiet.",
+"Your love is my favorite memory.",
+"The way you make every goodbye hard.",
+"You make life a little more beautiful.",
+"You bring hope to my darkest days.",
+"Your love is my greatest treasure.",
+"The way you make me feel alive.",
+"You make forever feel too short.",
+"Your love is my sweetest addiction.",
+"You never let me feel replaceable.",
+"You make every heartbeat count.",
+"Your love is my strongest prayer.",
+"You make me believe in soulmates.",
+"The way you make me crave more of you.",
+"You are my heart's favorite place.",
+"You make love feel effortless.",
+"You never let go, even when I push away.",
+"Your love is my quiet miracle.",
+"You make every second with you precious.",
+"You are the love story I always wanted.",
+"I love you because you are you... 💗"
+];
+
+let current = 0;
+let timer = null;
+let paused = false;
+
+function startStory() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("story").style.display = "block";
+  current = 0;
+  showReason();
+  startTimer();
+}
+
+function showReason() {
+  const line = document.getElementById("line");
+
+  line.classList.remove("show");
+  void line.offsetWidth;
+
+  if (current >= reasons.length) {
+    line.innerHTML = `
+      <div class="final">
+        I LOVE YOU<br>ZEEL ❤️
+        <div class="small">
+          Out of all the people in this world,<br>
+          my heart chooses you. Every single time. 💗<br><br>
+          You are special. Never forget that.
+        </div>
+      </div>
+    `;
+
+    document.getElementById("counter").innerText = "100 / 100";
+    document.getElementById("bar").style.width = "100%";
+    clearInterval(timer);
+    return;
+  }
+
+  line.innerText = reasons[current];
+  line.classList.add("show");
+
+  document.getElementById("counter").innerText =
+    String(current + 1).padStart(2, "0") + " / 100";
+
+  document.getElementById("bar").style.width =
+    ((current + 1) / 100 * 100) + "%";
+}
+
+function next() {
+  if (current < reasons.length) {
+    current++;
+    showReason();
+    startTimer();
+  }
+}
+
+function previous() {
+  if (current > 0) {
+    current--;
+    showReason();
+    startTimer();
+  }
+}
+
+function startTimer() {
+  clearInterval(timer);
+  paused = false;
+  document.getElementById("pauseBtn").innerText = "Pause";
+
+  if (current >= reasons.length) return;
+
+  timer = setInterval(() => {
+    if (!paused) {
+      current++;
+      showReason();
+
+      if (current >= reasons.length) {
+        clearInterval(timer);
+      }
+    }
+  }, 4500);
+}
+
+function togglePause() {
+  paused = !paused;
+
+  document.getElementById("pauseBtn").innerText =
+    paused ? "Play" : "Pause";
+}
+
+// Floating hearts
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.animationDelay = Math.random() * 9 + "s";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+  document.getElementById("hearts").appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
